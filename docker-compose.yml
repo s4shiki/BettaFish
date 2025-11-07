@@ -10,10 +10,10 @@ services:
     environment:
       - PYTHONUNBUFFERED=1
     ports:
-      - "5000:5000"
-      - "8501:8501"
-      - "8502:8502"
-      - "8503:8503"
+      - "${BETTAFISH_WEB_PORT:-5000}:5000"
+      - "${BETTAFISH_INSIGHT_PORT:-8501}:8501"
+      - "${BETTAFISH_MEDIA_PORT:-8502}:8502"
+      - "${BETTAFISH_QUERY_PORT:-8503}:8503"
     volumes:
       - ./logs:/app/logs
       - ./final_reports:/app/final_reports
